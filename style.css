@@ -23,39 +23,43 @@ header {
     text-align: center;
 }
 
-/* ضبط الناف ليكون مفروداً على قد الشاشة دون نزول لتحت */
-nav {
+/* ضبط الناف والروابط لتأخذ مساحة الشاشة بشكل متناسق دون تكدس أو خروج أفقي */
+nav,
+.section-links {
     display: flex;
     align-items: center;
     justify-content: center;
-    flex-wrap: nowrap;
+    flex-wrap: wrap;
     width: 100%;
     max-width: 100%;
     margin: 0 auto 15px auto;
-    gap: 4px;
+    gap: 6px;
 }
 
-nav a, .page-section .nav-link, .contact-link {
+nav a,
+.page-section .nav-link,
+.contact-link {
     text-decoration: none;
     color: black;
-    font-size: 20px;
-    padding: 6px 12px;
-    margin: 5px;
+    font-size: 18px;
+    padding: 8px 12px;
+    margin: 0;
     display: inline-block;
     border-radius: 5px;
     transition: background-color 0.2s ease-in-out;
+    white-space: nowrap;
 }
 
-nav a:hover, .page-section .nav-link:hover, .contact-link:hover {
+nav a:hover,
+.page-section .nav-link:hover,
+.contact-link:hover {
     color: rgb(0, 0, 0);
     background-color: rgba(253, 240, 217, 0.75);
 }
 
-nav span, .page-section span {
-    color: black;
-    font-size: 20px;
-    padding: 5px;
-    margin: 5px;
+nav span,
+.page-section span {
+    display: none;
 }
 
 .page-section,
@@ -202,39 +206,36 @@ footer {
     margin-top: 20px;
 }
 
-/* على الموبايل: يظل الناف في سطر واحد على قد الشاشة بالظبط */
+/* التابلت */
+@media (max-width: 1024px) {
+    nav a,
+    .page-section .nav-link,
+    .contact-link {
+        font-size: 16px;
+        padding: 7px 10px;
+    }
+}
+
+/* الموبايل: توزيع الروابط بشكل متوازن على عرض الشاشة دون نزول عشوائي */
 @media (max-width: 768px) {
     #container {
         padding: 12px;
         background-attachment: scroll;
     }
 
-    nav {
-        justify-content: flex-start;
-        overflow-x: auto;
-        gap: 2px;
-        padding: 4px 2px;
-        scrollbar-width: none;
+    nav,
+    .section-links {
+        gap: 6px;
+        padding: 4px 0;
     }
 
-    nav::-webkit-scrollbar {
-        display: none;
-    }
-
-    nav a {
+    nav a,
+    .page-section .nav-link {
         font-size: 13px;
-        padding: 5px 6px;
-        margin: 0;
-        white-space: nowrap;
-        flex-shrink: 0;
-    }
-
-    nav span {
-        font-size: 12px;
-        padding: 0 2px;
-        margin: 0;
-        white-space: nowrap;
-        flex-shrink: 0;
+        padding: 7px 8px;
+        flex: 1 1 auto;
+        text-align: center;
+        background-color: rgba(255, 254, 241, 0.45);
     }
 
     .page-section,
