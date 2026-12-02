@@ -23,17 +23,16 @@ header {
     text-align: center;
 }
 
-/* ضبط الناف والروابط لتأخذ مساحة الشاشة بشكل متناسق دون تكدس أو خروج أفقي */
-nav,
-.section-links {
+/* شريط التنقل وروابط الأقسام */
+nav {
     display: flex;
     align-items: center;
     justify-content: center;
     flex-wrap: wrap;
     width: 100%;
     max-width: 100%;
-    margin: 0 auto 15px auto;
-    gap: 6px;
+    margin: 0 auto 18px auto;
+    gap: 8px;
 }
 
 nav a,
@@ -42,10 +41,9 @@ nav a,
     text-decoration: none;
     color: black;
     font-size: 18px;
-    padding: 8px 12px;
+    padding: 8px 14px;
     margin: 0;
-    display: inline-block;
-    border-radius: 5px;
+    border-radius: 6px;
     transition: background-color 0.2s ease-in-out;
     white-space: nowrap;
 }
@@ -54,12 +52,13 @@ nav a:hover,
 .page-section .nav-link:hover,
 .contact-link:hover {
     color: rgb(0, 0, 0);
-    background-color: rgba(253, 240, 217, 0.75);
+    background-color: rgba(253, 240, 217, 0.85);
 }
 
+/* إخفاء الفواصل النصية | لمنع كسر السطور أو بقائها منفصلة */
 nav span,
 .page-section span {
-    display: none;
+    display: none !important;
 }
 
 .page-section,
@@ -75,6 +74,12 @@ nav span,
     border-radius: 10px;
     margin: 20px auto;
     max-width: 900px;
+}
+
+/* جعل روابط الأقسام داخل intro تتوزع بنظام مرن */
+#intro h3 {
+    margin-top: 24px;
+    margin-bottom: 12px;
 }
 
 .hidden {
@@ -212,30 +217,34 @@ footer {
     .page-section .nav-link,
     .contact-link {
         font-size: 16px;
-        padding: 7px 10px;
+        padding: 7px 12px;
     }
 }
 
-/* الموبايل: توزيع الروابط بشكل متوازن على عرض الشاشة دون نزول عشوائي */
+/* الموبايل: عرض كامل متناسق بدون قص كلمات أو نزول عشوائي */
 @media (max-width: 768px) {
     #container {
-        padding: 12px;
+        padding: 10px;
         background-attachment: scroll;
     }
 
-    nav,
-    .section-links {
+    nav {
         gap: 6px;
         padding: 4px 0;
     }
 
-    nav a,
-    .page-section .nav-link {
+    nav a {
         font-size: 13px;
-        padding: 7px 8px;
-        flex: 1 1 auto;
-        text-align: center;
-        background-color: rgba(255, 254, 241, 0.45);
+        padding: 7px 9px;
+        background-color: rgba(255, 254, 241, 0.55);
+    }
+
+    .page-section .nav-link {
+        display: inline-block;
+        font-size: 14px;
+        padding: 8px 12px;
+        margin: 4px;
+        background-color: rgba(255, 254, 241, 0.55);
     }
 
     .page-section,
