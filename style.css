@@ -1,0 +1,253 @@
+html, body {
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+    max-width: 100%;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+#container {
+    margin: 0;
+    padding: 20px;
+    min-height: 100vh;
+    background-image: url("photo_9_2026-12-02_00-33-54.jpg");
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+}
+
+header {
+    text-align: center;
+}
+
+/* ضبط الناف ليكون مفروداً على قد الشاشة دون نزول لتحت */
+nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: nowrap;
+    width: 100%;
+    max-width: 100%;
+    margin: 0 auto 15px auto;
+    gap: 4px;
+}
+
+nav a, .page-section .nav-link, .contact-link {
+    text-decoration: none;
+    color: black;
+    font-size: 20px;
+    padding: 6px 12px;
+    margin: 5px;
+    display: inline-block;
+    border-radius: 5px;
+    transition: background-color 0.2s ease-in-out;
+}
+
+nav a:hover, .page-section .nav-link:hover, .contact-link:hover {
+    color: rgb(0, 0, 0);
+    background-color: rgba(253, 240, 217, 0.75);
+}
+
+nav span, .page-section span {
+    color: black;
+    font-size: 20px;
+    padding: 5px;
+    margin: 5px;
+}
+
+.page-section,
+#intro,
+#collection-of-men,
+#collection-of-women,
+#contact-us,
+#perfume-finder,
+#Order {
+    text-align: center;
+    padding: 50px;
+    background-color: rgba(253, 240, 217, 0.55);
+    border-radius: 10px;
+    margin: 20px auto;
+    max-width: 900px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.product {
+    display: inline-block;
+    vertical-align: top;
+    margin: 20px;
+    padding: 15px;
+    background-color: rgba(255, 255, 255, 0.45);
+    border-radius: 10px;
+    width: 240px;
+}
+
+.product-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+.product-table th, .product-table td {
+    padding: 8px;
+    text-align: center;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.15);
+}
+
+.img {
+    width: 200px;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 10px;
+    box-shadow: 10px 10px 3px rgba(0, 0, 0, 0.1);
+}
+
+select, input, textarea {
+    padding: 8px 12px;
+    font-size: 16px;
+    border: 1px solid rgba(0, 0, 0, 0.25);
+    border-radius: 5px;
+    background-color: #fffef1;
+}
+
+button {
+    padding: 10px 22px;
+    font-size: 15px;
+    background-color: #fffef1;
+    color: black;
+    border: 1px solid rgba(0, 0, 0, 0.2);
+    border-radius: 5px;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+button:hover {
+    background-color: #f3ead3;
+}
+
+.best {
+    background-color: rgba(198, 0, 0, 0.85);
+    border: 1px solid transparent;
+    color: rgb(255, 255, 255);
+    font-size: 14px;
+    border-radius: 5px;
+    padding: 3px 8px;
+    margin-top: 5px;
+    box-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+/* تنسيق نتيجة مستشار العطور والاختيارات والسعر */
+#recommendation-result > div {
+    background-color: rgba(255, 254, 241, 0.85);
+    border: 1px solid rgba(0, 0, 0, 0.2) !important;
+    max-width: 560px;
+    padding: 20px;
+    border-radius: 10px;
+    margin: 20px auto 0 auto;
+}
+
+.rec-selection {
+    font-size: 16px;
+    margin: 8px 0;
+}
+
+.rec-price {
+    font-size: 20px;
+    font-weight: bold;
+    margin: 10px 0;
+}
+
+.recommendation-media {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+    margin: 15px 0;
+}
+
+.rec-box {
+    text-align: center;
+}
+
+.rec-label {
+    margin-top: 8px;
+    font-weight: bold;
+}
+
+.rec-desc {
+    max-width: 480px;
+    margin: 12px auto 15px;
+    line-height: 1.5;
+}
+
+.order-success {
+    background-color: rgba(255, 254, 241, 0.85);
+    border: 1px solid rgba(0, 0, 0, 0.2);
+    border-radius: 10px;
+    padding: 15px;
+    max-width: 500px;
+    margin: 20px auto 0 auto;
+}
+
+footer {
+    text-align: center;
+    padding: 15px;
+    background-color: rgba(253, 240, 217, 0.75);
+    border-top: 1px solid rgba(0, 0, 0, 0.2);
+    margin-top: 20px;
+}
+
+/* على الموبايل: يظل الناف في سطر واحد على قد الشاشة بالظبط */
+@media (max-width: 768px) {
+    #container {
+        padding: 12px;
+        background-attachment: scroll;
+    }
+
+    nav {
+        justify-content: flex-start;
+        overflow-x: auto;
+        gap: 2px;
+        padding: 4px 2px;
+        scrollbar-width: none;
+    }
+
+    nav::-webkit-scrollbar {
+        display: none;
+    }
+
+    nav a {
+        font-size: 13px;
+        padding: 5px 6px;
+        margin: 0;
+        white-space: nowrap;
+        flex-shrink: 0;
+    }
+
+    nav span {
+        font-size: 12px;
+        padding: 0 2px;
+        margin: 0;
+        white-space: nowrap;
+        flex-shrink: 0;
+    }
+
+    .page-section,
+    #intro,
+    #collection-of-men,
+    #collection-of-women,
+    #contact-us,
+    #perfume-finder,
+    #Order {
+        padding: 20px 14px;
+    }
+
+    .rec-price {
+        font-size: 18px;
+    }
+}
